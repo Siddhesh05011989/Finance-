@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Financial Dashboard</title>
+
+    <link rel="stylesheet"
+        href="css/style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <h2>💰 Finance</h2>
+
+            </div>
+
+            <ul>
+
+                <li onclick="showPage('dashboard')">
+                    🏠 Dashboard
+                </li>
+
+                <li onclick="showPage('budget')">
+                    📅 Monthly Budget
+                </li>
+
+                <li onclick="showPage('networth')">
+                    💰 Net Worth
+                </li>
+
+                <li onclick="showPage('debt')">
+                    🏦 Debt Tracker
+                </li>
+
+                <li onclick="showPage('insurance')">
+                    🛡 Insurance
+                </li>
+                <li onclick="showPage('bishi')">
+                    📈 Bishi Tracker
+                </li>
+
+            </ul>
+
+            <div class="score-card">
+
+                <h3>
+                    Financial Score
+                </h3>
+
+                <div class="score-circle">
+
+                    <span id="score">
+                        0
+                    </span>
+
+                </div>
+
+                <p>
+                    Very Good
+                </p>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN -->
+
+        <main class="main-content">
+
+            <!-- DASHBOARD PAGE -->
+
+            <div id="dashboardPage"
+                class="page">
+
+                <!-- HEADER -->
+
+                <div class="header">
+
+                    <div>
+
+                        <h1>
+                            FINANCIAL SYSTEM DASHBOARD
+                        </h1>
+
+                        <p>
+                            Your Financial Overview at a Glance
+                        </p>
+
+                    </div>
+
+                    <div class="header-right">
+                        <div class="date-box">
+                            <label>Date</label>
+                            <h3 id="todayDate"></h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI -->
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <h4>Monthly Income</h4>
+                        <h2 id="income">₹ 0</h2>
+                    </div>
+                    <div class="kpi-card">
+                        <h4>Monthly Expense</h4>
+                        <h2 id="expenses">₹ 0</h2>
+                    </div>
+                    <div class="kpi-card">
+                        <h4>Monthly Investment</h4>
+                        <h2 id="investment">₹ 0</h2>
+                    </div>
+                    <div class="kpi-card">
+                        <h4>Available Cash</h4>
+                        <h2 id="availableCash">₹ 0</h2>
+                    </div>
+
+                    <div class="kpi-card">
+
+                        <h4>
+                            Total Debt
+                        </h4>
+
+                        <h2 id="debt">
+                            ₹ 0
+                        </h2>
+
+                    </div>
+
+                    <div class="kpi-card">
+
+                        <h4>
+                            Policies
+                        </h4>
+
+                        <h2 id="policies">
+                            0
+                        </h2>
+
+                    </div>
+
+                    <div class="kpi-card">
+
+                        <h4>
+                            Financial Score
+                        </h4>
+
+                        <h2 id="financialScore">
+                            0 / 10
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <!-- ROW 1 -->
+
+                <div class="dashboard-row">
+
+                    <div class="panel">
+
+                        <h3>
+                            Goal Progress Summary
+                        </h3>
+
+                        <div id="goalProgress">
+
+                        </div>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <h3>
+                            Debt Overview
+                        </h3>
+
+                        <canvas id="debtChart">
+
+                        </canvas>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <h3>
+                            Investment Summary
+                        </h3>
+
+                        <table id="investmentTable">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Investment</th>
+                                    <th>Amount</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- ROW 2 -->
+
+                <div class="dashboard-row">
+
+                    <div class="panel">
+
+                        <h3>
+                            Insurance Tracker
+                        </h3>
+
+                        <table id="insuranceTable">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Policy</th>
+                                    <th>Premium</th>
+                                    <th>Status</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <h3>
+                            Debt Overview
+                        </h3>
+
+                        <table id="debtTable">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Loan</th>
+                                    <th>Amount</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <h3>
+                            Financial Roadmap
+                        </h3>
+
+                        <div id="roadmap">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BUDGET PAGE -->
+
+            <div id="budgetPage"
+                class="page"
+                style="display:none;">
+
+                <div class="panel">
+
+                    <h3>
+                        Monthly Budget
+                    </h3>
+
+                    <table id="budgetPageTable">
+
+                        <thead>
+
+                            <tr>
+                                <th>Category</th>
+                                <th>Budget</th>
+                                <th>Actual</th>
+                                <th>Difference</th>
+                                <th>Remarks</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- NET WORTH PAGE -->
+
+            <div id="networthPage"
+                class="page"
+                style="display:none;">
+
+                <div class="panel">
+
+                    <h3>
+                        Net Worth
+                    </h3>
+
+                    <h1 id="netWorthValue">
+                        ₹ 0
+                    </h1>
+
+                </div>
+
+            </div>
+
+            <!-- DEBT PAGE -->
+
+            <div id="debtPage"
+                class="page"
+                style="display:none;">
+
+                <div class="panel">
+
+                    <h3>
+                        Debt Tracker
+                    </h3>
+
+                    <table id="debtPageTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Loan</th>
+                                <th>Amount</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+            <!-- BISHI PAGE -->
+
+
+            <div id="bishiPage"
+    
+            class="page"
+    
+            style="display:none;">
+
+    
+            <div class="panel">
+                <h3>Bishi Tracker</h3>
+
+        
+                <table id="bishiTable">
+                    <thead>
+                        <tr>
+                            <th>Bishi Name</th>
+                            <th>Monthly Amount</th>
+                            <th>Start</th>
+                            <th>End</th>
+                            <th>Expected Payout</th>
+                            <th>Actual Payout</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+            <!-- INSURANCE PAGE -->
+
+            <div id="insurancePage"
+                class="page"
+                style="display:none;">
+
+                <div class="panel">
+
+                    <h3>
+                        Insurance Details
+                    </h3>
+
+                    <table id="insurancePageTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Policy</th>
+                                <th>Premium</th>
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/excelReader.js"></script>
+
+</body>
+
+</html>
